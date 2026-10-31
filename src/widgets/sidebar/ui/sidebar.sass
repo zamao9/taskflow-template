@@ -1,0 +1,34 @@
+@use '../../../app/styles/_variables' as vars
+
+.sidebar
+	grid-column: span 3
+	display: flex
+	flex-direction: column
+	justify-content: space-between
+	background-color: vars.$c-bg-secondary
+	border-right: 1px solid vars.$c-border-default
+	padding-top: 15px
+	padding-right: 15px
+	padding-bottom: 15px
+	padding-left: 15px
+
+	// Обертка для Лого и Навигации
+	&__main
+		display: flex
+		flex-direction: column
+		gap: 32px
+
+	// Обертка для Лого и Названия
+	&__header
+		display: flex
+		align-items: center
+		gap: 10px
+		overflow: hidden
+
+	// Обердка для иконки Лого 
+	&__icon-logo
+		flex-shrink: 0
+		width: 32px
+		height: 32px
+		background-color: vars.$c-bg-promo
+		border-radius: 6px
