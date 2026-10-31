@@ -1,0 +1,35 @@
+
+@use './_variables' as vars
+
+// Тайтл
+.title
+	font-size: 25px
+	font-family: vars.$f-title
+	font-weight: 600
+	line-height: 120%
+
+// Разделительая линия 
+.dividing-line
+	width: 100%
+	height: 1px
+	background-color: vars.$c-border-default
+
+// Модификаторы
+
+	//Обнуление стилей для button
+.button--reset
+	border: 0
+	padding: 0
+	background-color: transparent
+	cursor: pointer
+
+	// Обнуление стилей для Тайтлов(в основном)
+.visually--hidden
+	position: absolute
+
+	width: 1px
+	height: 1px
+	margin: -1px
+	overflow: hidden
+	opacity: 0
+	pointer-events: none
