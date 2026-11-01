@@ -1,0 +1,32 @@
+@use '../../../app/styles/_variables.sass' as vars
+
+.button
+	display: inline-flex
+	align-items: center
+	justify-content: center
+	width: fit-content
+	height: 40px
+	padding-right: 16px
+	padding-left: 16px
+	background: vars.$c-bg-primary-action
+	border: 1px solid vars.$c-border-primary-action
+	border-radius: 6px
+	color: vars.$c-text-primary
+	font-weight: 600
+	font-size: 16px
+	cursor: pointer
+	transition: all 0.2s ease
+	&:focus-visible
+		outline: none
+		border-color: rgba(vars.$c-text-primary , 0.4)
+		opacity: 0.8
+	&:disabled
+		background: vars.$c-bg-secondary
+		border-color: vars.$c-border-default
+		color: vars.$c-text-disabled
+		pointer-events: none
+		user-select: none
+
+@media (any-hover: hover)
+	.button:hover
+		opacity: 0.8

@@ -1,0 +1,19 @@
+@use '../../../app/styles/_variables' as vars
+
+.promo-banner
+	display: flex
+	flex-direction: column
+	gap: 18px
+	padding-top: 24px
+	padding-right: 24px
+	padding-bottom: 24px
+	padding-left: 24px
+	background-color: vars.$c-bg-promo
+	border: 1px solid vars.$c-border-default
+	border-radius: 10px
+
+	// Обертка для названия и описания
+	&__offer
+		display: flex
+		flex-direction: column
+		gap: 8px
