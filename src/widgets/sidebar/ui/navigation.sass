@@ -22,12 +22,18 @@
 		border: 1px solid vars.$c-border-default
 		border-radius: 6px
 		overflow: hidden
+		transition: all 0.2s ease
 		&.active
 			background-color: vars.$c-bg-active
 			border-color: vars.$c-border-active
-		&:focus
+		&:focus-visible
 			outline: none
 			border-color: rgba(vars.$c-text-primary, 0.4 )
 
 	&__text
 		width: 100%
+
+@media (any-hover: hover)
+	.navigation
+		&__link:hover
+			background-color: vars.$c-border-default

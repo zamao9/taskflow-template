@@ -1,3 +1,4 @@
+import { PromoBanner } from '../../../shared/ui/promo-banner';
 import Navigation from './Navigation';
 import './sidebar.sass';
 
@@ -20,6 +21,9 @@ const Sidebar = () => {
 				{/* Навигация */}
 				<Navigation />
 			</div>
+
+			{/* Баннер подписки Pro */}
+			<PromoBanner />
 		</aside>
 	);
 };
