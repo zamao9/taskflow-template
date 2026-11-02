@@ -1,6 +1,6 @@
-import { Button } from '../button';
-import CrownIcon from '../icons/CrownIcon';
-import './promoBanner.sass';
+import { Button } from '../../button';
+import CrownIcon from '../../icons/CrownIcon';
+import './promo-banner.sass';
 
 const PromoBanner = () => {
 	return (
