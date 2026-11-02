@@ -1,0 +1,18 @@
+@use '../../../../app/styles/_variables' as vars
+
+// Аватарка профиля
+.user-avatar
+	flex-shrink: 0
+	display: flex
+	justify-content: center
+	align-items: center
+	width: 50px
+	height: 50px
+	background-color: vars.$c-bg-promo
+	border: 1px solid vars.$c-border-default
+	border-radius: 100%
+	overflow: hidden
+	& img
+		width: 100%
+		height: 100%
+		object-fit: cover

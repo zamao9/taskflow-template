@@ -1,0 +1,17 @@
+@use '../../../app/styles/_variables' as vars
+
+.user-profile
+	display: flex
+	align-items: center
+	gap: 16px
+
+	// Обертка имени и должности
+	&__data
+		display: flex
+		flex-direction: column
+		gap: 2px
+		width: 100%
+
+	// Имя
+	&__name
+		color: vars.$c-text-primary
