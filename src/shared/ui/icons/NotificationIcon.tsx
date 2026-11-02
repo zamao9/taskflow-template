@@ -16,7 +16,7 @@ const NotificationIcon = ({ width = 24, height = 24, className }: IconProps) => 
 				strokeWidth='1.5'
 				strokeMiterlimit='10'
 				strokeLinecap='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M13.8746 3.2C13.5646 3.11 13.2446 3.04 12.9146 3C11.9546 2.88 11.0346 2.95 10.1746 3.2C10.4646 2.46 11.1846 1.94 12.0246 1.94C12.8646 1.94 13.5846 2.46 13.8746 3.2Z'
@@ -24,13 +24,13 @@ const NotificationIcon = ({ width = 24, height = 24, className }: IconProps) => 
 				strokeMiterlimit='10'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M15.0247 19.06C15.0247 20.71 13.6747 22.06 12.0247 22.06C11.2047 22.06 10.4447 21.72 9.90466 21.18C9.36466 20.64 9.02466 19.88 9.02466 19.06'
 				strokeWidth='1.5'
 				strokeMiterlimit='10'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 		</svg>
 	);

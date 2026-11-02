@@ -16,14 +16,14 @@ const HomeIcon = ({ width = 24, height = 24, className }: IconProps) => {
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M12 17.9863V14.9863'
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 		</svg>
 	);

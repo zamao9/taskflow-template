@@ -16,28 +16,28 @@ const TeamIcon = ({ width = 24, height = 24, className }: IconProps) => {
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M16.5029 4.095C18.4429 4.095 20.0029 5.665 20.0029 7.595C20.0029 9.485 18.5029 11.025 16.6329 11.095C16.5529 11.085 16.4629 11.085 16.3729 11.095'
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M4.25238 14.655C1.83238 16.275 1.83238 18.915 4.25238 20.525C7.00238 22.365 11.5124 22.365 14.2624 20.525C16.6824 18.905 16.6824 16.265 14.2624 14.655C11.5224 12.825 7.01238 12.825 4.25238 14.655Z'
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 			<path
 				d='M18.4327 20.095C19.1527 19.945 19.8327 19.655 20.3927 19.225C21.9527 18.055 21.9527 16.125 20.3927 14.955C19.8427 14.535 19.1727 14.255 18.4627 14.095'
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 		</svg>
 	);

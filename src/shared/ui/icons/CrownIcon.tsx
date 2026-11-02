@@ -7,7 +7,7 @@ const CrownIcon = ({ width = 24, height = 24, className }: IconProps) => {
 			width={width}
 			height={height}
 			viewBox='0 0 24 24'
-			className={className}
+			className={`icon ${className ?? ''}`}
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 		>
@@ -16,7 +16,7 @@ const CrownIcon = ({ width = 24, height = 24, className }: IconProps) => {
 				strokeWidth='1.5'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke='#EAEAFF'
+				stroke='currentColor'
 			/>
 		</svg>
 	);
