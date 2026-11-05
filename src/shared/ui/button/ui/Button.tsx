@@ -1,14 +1,11 @@
-import { type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 import './button.sass';
 
-type ButtonProps = {
-	children: ReactNode;
-	disabled?: boolean;
-};
+type ButtonProps = ComponentPropsWithoutRef<'button'>;
 
-const Button = ({ children, disabled }: ButtonProps) => {
+const Button = ({ children, className, type = 'button', ...props }: ButtonProps) => {
 	return (
-		<button type='button' className='button' disabled={disabled}>
+		<button type={type} className={['button', className].filter(Boolean).join(' ')} {...props}>
 			{children}
 		</button>
 	);

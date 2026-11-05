@@ -1,0 +1,14 @@
+export { default as ArrowDownIcon } from './ArrowDownIcon';
+export { default as CalendarIcon } from './CalendarIcon';
+export { default as CloseIcon } from './CloseIcon';
+export { default as CrownIcon } from './CrownIcon';
+export { default as FolderIcon } from './FolderIcon';
+export { default as HomeIcon } from './HomeIcon';
+export { default as LoadingIcon } from './LoadingIcon';
+export { default as NotificationIcon } from './NotificationIcon';
+export { default as SearchDocumentIcon } from './SearchDocumentIcon';
+export { default as SearchIcon } from './SearchIcon';
+export { default as SettingsIcon } from './SettingsIcon';
+export { default as TasksIcon } from './TasksIcon';
+export { default as TeamIcon } from './TeamIcon';
+export { default as TickIcon } from './TickIcon';

@@ -1,4 +1,4 @@
-export type UserAvatarProps = {
+export type AvatarProps = {
 	src?: string | undefined;
 	alt: string;
 	size?: number;

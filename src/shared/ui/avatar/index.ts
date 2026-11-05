@@ -1,2 +1,2 @@
-export { default as UserAvatar } from './ui/UserAvatar';
-export type { UserAvatarProps } from './types';
+export { default as Avatar } from './ui/Avatar';
+export type { AvatarProps } from './types';

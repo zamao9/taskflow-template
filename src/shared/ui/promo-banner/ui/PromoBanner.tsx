@@ -1,5 +1,5 @@
-import { Button } from '../../button';
-import CrownIcon from '../../icons/CrownIcon';
+import { CrownIcon } from '@/shared/ui/icons';
+import { Button } from '@/shared/ui/button';
 import './promo-banner.sass';
 
 const PromoBanner = () => {
@@ -12,7 +12,7 @@ const PromoBanner = () => {
 			</div>
 
 			{/* Кнопка подписки */}
-			<Button disabled>Улучшить</Button>
+			<Button>Улучшить</Button>
 		</div>
 	);
 };

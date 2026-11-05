@@ -1,1 +1,1 @@
-export type { UserAvatarProps } from './user-avatar';
+export type { AvatarProps } from './avatar';

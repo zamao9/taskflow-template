@@ -1,8 +1,7 @@
 import { useRef, type ChangeEvent } from 'react';
-import CloseIcon from '../../icons/CloseIcon';
-import SearchIcon from '../../icons/SearchIcon';
-import './input-search.sass';
 import type { InputSearchProps } from '../types';
+import { CloseIcon, SearchIcon } from '@/shared/ui/icons';
+import './input-search.sass';
 
 const InputSearch = ({
 	value,
