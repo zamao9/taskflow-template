@@ -1,5 +1,5 @@
-import { PromoBanner } from '../../../shared/ui/promo-banner';
-import Navigation from './Navigation';
+import { PromoBanner } from '@/shared/ui/promo-banner';
+import Navigation from '@/widgets/sidebar/ui/Navigation';
 import './sidebar.sass';
 
 const Sidebar = () => {

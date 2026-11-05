@@ -1,4 +1,4 @@
-@use '../../../app/styles/_variables' as vars
+@use '../../../shared/styles/_variables' as vars
 
 .navigation
 	display: flex
@@ -24,7 +24,7 @@
 		color: vars.$c-text-primary
 		overflow: hidden
 		transition: all 0.2s ease
-		&.active
+		&.is-active
 			background-color: vars.$c-bg-active
 			border-color: vars.$c-border-active
 		&:focus-visible

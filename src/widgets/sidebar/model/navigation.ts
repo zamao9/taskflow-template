@@ -1,14 +1,22 @@
-import CalendarIcon from '../../../shared/ui/icons/CalendarIcon';
-import FolderIcon from '../../../shared/ui/icons/FolderIcon';
-import HomeIcon from '../../../shared/ui/icons/HomeIcon';
-import NotificationIcon from '../../../shared/ui/icons/NotificationIcon';
-import SettingsIcon from '../../../shared/ui/icons/SettingsIcon';
-import TasksIcon from '../../../shared/ui/icons/TasksIcon';
-import TeamIcon from '../../../shared/ui/icons/TeamIcon';
+import {
+	CalendarIcon,
+	FolderIcon,
+	HomeIcon,
+	NotificationIcon,
+	SettingsIcon,
+	TasksIcon,
+	TeamIcon,
+} from '@/shared/ui/icons';
+
 import type { NavigationGroup } from './types';
 
-export const navigationGroups: [NavigationGroup, NavigationGroup] = [
-	{
+type NavigationGroups = {
+	main: NavigationGroup;
+	bottom: NavigationGroup;
+};
+
+export const navigationGroups: NavigationGroups = {
+	main: {
 		id: 'main',
 		items: [
 			{
@@ -49,7 +57,8 @@ export const navigationGroups: [NavigationGroup, NavigationGroup] = [
 			},
 		],
 	},
-	{
+
+	bottom: {
 		id: 'bottom',
 		items: [
 			{
@@ -60,4 +69,4 @@ export const navigationGroups: [NavigationGroup, NavigationGroup] = [
 			},
 		],
 	},
-];
+};

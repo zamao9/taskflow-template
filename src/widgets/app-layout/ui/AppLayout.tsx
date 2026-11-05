@@ -1,7 +1,7 @@
-import { Sidebar } from '../../sidebar';
 import { Outlet } from 'react-router';
 import './app-layout.sass';
-import { Header } from '../../header';
+import { Header } from '@/widgets/header';
+import { Sidebar } from '@/widgets/sidebar';
 
 const AppLayout = () => {
 	return (

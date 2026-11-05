@@ -1,5 +1,5 @@
+import type { IconProps } from '@/shared/ui/icons/types';
 import type { ComponentType } from 'react';
-import type { IconProps } from '../../../shared/ui/icons/types';
 
 export type NavigationItem = {
 	id: string;

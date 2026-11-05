@@ -3,7 +3,8 @@ import { navigationGroups } from '../model/navigation';
 import './navigation.sass';
 
 const Navigation = () => {
-	const [mainGroup, bottomGroup] = navigationGroups;
+	const mainGroup = navigationGroups.main;
+	const bottomGroup = navigationGroups.bottom;
 
 	return (
 		<nav className='navigation' aria-label='Основная навигация'>
@@ -13,7 +14,12 @@ const Navigation = () => {
 
 					return (
 						<li className='navigation__item' key={item.id}>
-							<NavLink to={item.path} className='navigation__link'>
+							<NavLink
+								to={item.path}
+								className={({ isActive }) =>
+									isActive ? 'navigation__link is-active' : 'navigation__link'
+								}
+							>
 								<Icon width={20} height={20} />
 								<span className='navigation__text'>{item.label}</span>
 							</NavLink>
@@ -30,7 +36,12 @@ const Navigation = () => {
 
 					return (
 						<li className='navigation__item' key={item.id}>
-							<NavLink to={item.path} className='navigation__link'>
+							<NavLink
+								to={item.path}
+								className={({ isActive }) =>
+									isActive ? 'navigation__link is-active' : 'navigation__link'
+								}
+							>
 								<Icon width={20} height={20} />
 								<span className='navigation__text'>{item.label}</span>
 							</NavLink>

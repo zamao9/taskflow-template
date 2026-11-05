@@ -1,17 +1,7 @@
 import { useState } from 'react';
+import { mockCurrentUser, UserProfile } from '@/entities/user';
+import { InputSearch } from '@/shared/ui/input-search';
 import './header.sass';
-import { InputSearch } from '../../../shared/ui/input-search';
-import { UserProfile } from '../../../entities/user';
-import type { User } from '../../../entities/user/model';
-import alexeiPetrov from '../../../entities/user/assets/avatars/alexei-petrov.jpg';
-
-// Данные профиля
-const currentUser: User = {
-	id: '1',
-	name: 'Алексей Петров',
-	role: 'Frontend Developer',
-	avatar: alexeiPetrov,
-};
 
 const Header = () => {
 	const [searchValue, setSearchValue] = useState('');
@@ -28,7 +18,7 @@ const Header = () => {
 			/>
 
 			{/* Отображение профиля */}
-			<UserProfile user={currentUser} />
+			<UserProfile user={mockCurrentUser} />
 		</header>
 	);
 };
