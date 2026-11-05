@@ -1,0 +1,35 @@
+@use '../../../../shared/styles/_variables' as vars
+
+// Прогресс задач
+.tasks-progress
+	display: grid
+	grid-template-columns: repeat(4, 1fr)
+	gap: 15px
+	width: 100%
+
+	// Элемент прогресса
+	&__item
+		display: flex
+		flex-direction: column
+		gap: 16px
+		padding-top: 10px
+		padding-right: 10px
+		padding-bottom: 10px
+		padding-left: 10px
+		background-color: vars.$c-bg-secondary
+		border: 1px solid vars.$c-border-default
+		border-radius: 10px
+
+	// Иконка элемента прогресса
+	&__icon
+		display: flex
+		justify-content: center
+		align-items: center
+		width: 34px
+		height: 34px
+
+	// Контент элемента
+	&__content
+		display: flex
+		flex-direction: column
+		gap: 8px

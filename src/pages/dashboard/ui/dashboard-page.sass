@@ -1,0 +1,24 @@
+@use '../../../shared/styles/_variables' as vars
+
+.dashboard-page
+	display: grid
+	grid-template-columns: repeat(9, 1fr)
+	gap: 15px
+	padding-right: 15px
+
+	// Главное описание страницы
+	&__offer
+		grid-column: 9 span
+		display: flex
+		flex-direction: column
+		gap: 8px
+
+	// Левая часть главной
+	&__primary
+		grid-column: 6 span
+
+	// Правая часть главной
+	&__secondary
+		grid-column: 3 span
+		height: 100px
+		background-color: vars.$c-bg-secondary
