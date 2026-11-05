@@ -1,6 +1,6 @@
-import { UserAvatar } from '../../../shared/ui/avatar';
-import ArrowDownIcon from '../../../shared/ui/icons/ArrowDownIcon';
 import type { User } from '../model';
+import { Avatar } from '@/shared/ui/avatar';
+import { ArrowDownIcon } from '@/shared/ui/icons';
 import './user-profile.sass';
 
 type UserProfileProps = {
@@ -11,7 +11,7 @@ const UserProfile = ({ user }: UserProfileProps) => {
 	return (
 		<div className='user-profile'>
 			{/* Аватарка */}
-			<UserAvatar src={user.avatar} alt='' size={50} />
+			<Avatar src={user.avatar} alt='' size={50} />
 
 			{/* Имя и должность */}
 			<div className='user-profile__data'>
