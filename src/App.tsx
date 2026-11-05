@@ -1,11 +1,7 @@
 import AppRouter from './app/providers/router';
 
 function App() {
-	return (
-		<>
-			<AppRouter />
-		</>
-	);
+	return <AppRouter />;
 }
 
 export default App;

@@ -1,11 +1,12 @@
+import { DashboardPage } from '@/pages/dashboard';
+import { AppLayout } from '@/widgets/app-layout';
 import { Routes, Route } from 'react-router';
-import AppLayout from '../../../widgets/app-layout/ui/AppLayout';
 
 const AppRouter = () => {
 	return (
 		<Routes>
 			<Route path='/' element={<AppLayout />}>
-				<Route index element={<div>Главная</div>} />
+				<Route index element={<DashboardPage />} />
 				<Route path='tasks' element={<div>Мои задачи</div>} />
 				<Route path='projects' element={<div>Проекты</div>} />
 				<Route path='team' element={<div>Команда</div>} />
