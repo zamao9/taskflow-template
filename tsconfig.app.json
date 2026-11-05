@@ -4,6 +4,12 @@
 		"target": "es2023",
 		"lib": ["ES2023", "DOM"],
 		"module": "esnext",
+
+		// Добавил для сокращения путей импортов
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+
 		"types": ["vite/client"],
 		"allowArbitraryExtensions": true,
 		"skipLibCheck": true,
