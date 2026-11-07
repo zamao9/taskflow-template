@@ -1,0 +1,38 @@
+@use '../../../../shared/styles/_variables' as vars
+@use '../../../styles/mixins/_shadows' as shadows
+
+.badge
+	display: flex
+	justify-content: center
+	align-items: center
+	height: 22px
+	padding-right: 6px
+	padding-left: 6px
+	border-radius: 4px
+	color: vars.$c-text-primary
+	font-size: 12px
+	line-height: 12px
+
+.badge--frontend
+	background-color: vars.$c-blue
+	@include shadows.shadow-blue
+
+.badge--backend
+	background-color: vars.$c-green
+	@include shadows.shadow-green
+
+.badge--devops
+	background-color: vars.$c-purple
+	@include shadows.shadow-purple
+
+.badge--low
+	background-color: vars.$c-green-success
+	@include shadows.shadow-green-success
+
+.badge--medium
+	background-color: vars.$c-orange
+	@include shadows.shadow-orange
+
+.badge--high
+	background-color: vars.$c-red-error
+	@include shadows.shadow-red-error

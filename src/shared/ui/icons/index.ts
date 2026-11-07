@@ -1,5 +1,7 @@
 export { default as ArrowDownIcon } from './ArrowDownIcon';
 export { default as CalendarIcon } from './CalendarIcon';
+export { default as ChevronRightIcon } from './ChevronRightIcon';
+export { default as ClockIcon } from './ClockIcon';
 export { default as CloseIcon } from './CloseIcon';
 export { default as CrownIcon } from './CrownIcon';
 export { default as FolderIcon } from './FolderIcon';
