@@ -1,1 +1,1 @@
-export type { TasksProgressProps } from './tasks-progress';
+export type { MyTasksProgressItems } from './my-tasks-progress';

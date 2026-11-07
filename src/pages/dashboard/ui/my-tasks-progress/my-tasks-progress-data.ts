@@ -1,7 +1,7 @@
-import type { TasksProgressProps } from '@/pages/dashboard/model';
+import type { MyTasksProgressItems } from '@/pages/dashboard/model';
 import { LoadingIcon, SearchDocumentIcon, TasksIcon, TickIcon } from '@/shared/ui/icons';
 
-export const tasksProgress: TasksProgressProps[] = [
+export const myTasksProgress: MyTasksProgressItems[] = [
 	{
 		id: 1,
 		icon: TasksIcon,

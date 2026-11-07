@@ -1,22 +1,22 @@
-import './tasks-progress.sass';
-import { tasksProgress } from '@/pages/dashboard/ui/tasks-progress/tasks-progress-data';
+import { myTasksProgress } from '@/pages/dashboard/ui/my-tasks-progress/my-tasks-progress-data';
+import './my-tasks-progress.sass';
 
-const TasksProgress = () => {
+const MyTasksProgress = () => {
 	return (
-		<ul className='tasks-progress'>
+		<ul className='my-tasks-progress'>
 			{/* Элемент прогресса */}
-			{tasksProgress.map((element) => {
+			{myTasksProgress.map((element) => {
 				const Icon = element.icon;
 
 				return (
-					<li className='tasks-progress__item' key={element.id}>
+					<li className='my-tasks-progress__item' key={element.id}>
 						{/* Иконка элемента прогресса */}
-						<div className='tasks-progress__icon'>
+						<div className='my-tasks-progress__icon'>
 							<Icon />
 						</div>
 
 						{/* Контент элемента */}
-						<div className='tasks-progress__content'>
+						<div className='my-tasks-progress__content'>
 							{/* Количество заданий */}
 							<span className='title'>{element.counter}</span>
 							{/* Описание */}
@@ -29,4 +29,4 @@ const TasksProgress = () => {
 	);
 };
 
-export default TasksProgress;
+export default MyTasksProgress;
