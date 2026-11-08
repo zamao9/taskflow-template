@@ -1,0 +1,55 @@
+@use '../../../../shared/styles/_variables' as vars
+
+.pagination
+	display: flex
+	align-items: center
+	justify-content: center
+	gap: 10px
+	width: 100%
+	padding-top: 12px
+	padding-right: 16px
+	padding-bottom: 12px
+	padding-left: 16px
+
+	// Кнопки пагинации
+	&__button
+		display: flex
+		justify-content: center
+		align-items: center
+		width: 40px
+		height: 40px
+		background: vars.$c-bg-button
+		border: 1px solid vars.$c-border-active
+		border-radius: 6px
+		cursor: pointer
+		transition: all 0.2s ease
+		&:first-child
+			padding-right: 2px
+		&:last-child
+			padding-left: 2px
+		&:focus-visible
+			outline: none
+			border: 1px solid rgba(vars.$c-text-primary, 0.4)
+		&:disabled
+			background: none
+			background-color: vars.$c-bg-promo
+			border-color: transparent
+			pointer-events: none
+			& svg
+				color: vars.$c-text-disabled
+
+	// Счетчик страниц пагинации
+	&__counter
+		display: flex
+		justify-content: center
+		align-items: center
+		min-width: 100px
+		height: 40px
+		background-color: vars.$c-bg-input
+		border: 1px solid vars.$c-border-default
+		border-radius: 6px
+
+@media (any-hover: hover)
+	.pagination
+		&__button:hover
+			opacity: 0.5
