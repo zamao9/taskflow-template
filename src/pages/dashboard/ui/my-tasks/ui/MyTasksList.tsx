@@ -4,7 +4,9 @@ import './my-tasks-list.sass';
 import { mockTasks } from '@/entities/tasks';
 import { formatTaskDeadline } from '@/pages/dashboard/ui/my-tasks/model/format-tasks-deadline';
 import type { TasksStatusFilter } from '@/pages/dashboard/ui/my-tasks/model/types';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { usePagination } from '@/shared/lib/hooks/usePagination';
+import { Pagination } from '@/shared/ui/pagination';
 
 const positionLabels = {
 	frontend: 'Frontend',
@@ -47,51 +49,75 @@ const MyTasksList = ({ activeStatus }: MyTasksListProps) => {
 		return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
 	});
 
+	const {
+		currentPage,
+		totalPages,
+		paginatedItems: paginatedTasks,
+		setCurrentPage,
+	} = usePagination(sortedTasks, 3);
+
+	useEffect(() => {
+		setCurrentPage(1);
+	}, [activeStatus, setCurrentPage]);
+
+	const hasPagination = totalPages > 1;
+
 	return (
-		<ul className='my-tasks-list'>
-			{/* Элементы списка задач */}
-			{sortedTasks.map((element) => (
-				<li
-					className={`my-tasks-list__items ${element.status === 'completed' ? 'is-completed' : ''}`}
-					key={element.id}
-				>
-					{/* Иконки "На проверке"/"Выполнено" */}
-					{element.status === 'review' ? (
-						<ClockIcon className='my-tasks-list__clock-icon' />
-					) : element.status === 'completed' ? (
-						<TickIcon className='my-tasks-list__tick-icon is-completed' />
-					) : (
-						<button
-							type='button'
-							className='my-tasks-list__tick-button'
-							onClick={() => handleSubmitForReview(element.id)}
-							aria-label='Отправить задачу на проверку'
-						>
-							<TickIcon className='my-tasks-list__tick-icon' />
-						</button>
-					)}
+		<>
+			<ul className='my-tasks-list'>
+				{/* Элементы списка задач */}
+				{paginatedTasks.map((element, index) => (
+					<li
+						className={`my-tasks-list__items ${element.status === 'completed' ? 'is-completed ' : ''}${hasPagination && index === paginatedTasks.length - 1 ? 'is-last ' : ''}`}
+						key={element.id}
+					>
+						{/* Иконки "На проверке"/"Выполнено" */}
+						{element.status === 'review' ? (
+							<ClockIcon className='my-tasks-list__clock-icon' />
+						) : element.status === 'completed' ? (
+							<TickIcon className='my-tasks-list__tick-icon is-completed' />
+						) : (
+							<button
+								type='button'
+								className='my-tasks-list__tick-button'
+								onClick={() => handleSubmitForReview(element.id)}
+								aria-label='Отправить задачу на проверку'
+							>
+								<TickIcon className='my-tasks-list__tick-icon' />
+							</button>
+						)}
 
-					{/* Контент задачи */}
-					<div className='my-tasks-list__content'>
-						{/* Описание задачи */}
-						<p className='my-tasks-list__description'>{element.description}</p>
-						{/* Футер контента */}
-						<div className='my-tasks-list__footer'>
-							{/* Бэйдж должности */}
-							<Badge variant={element.position} children={positionLabels[element.position]} />
+						{/* Контент задачи */}
+						<div className='my-tasks-list__content'>
+							{/* Описание задачи */}
+							<p className='my-tasks-list__description'>{element.description}</p>
+							{/* Футер контента */}
+							<div className='my-tasks-list__footer'>
+								{/* Бэйдж должности */}
+								<Badge variant={element.position} children={positionLabels[element.position]} />
 
-							{/* Дата и время */}
-							<time className='my-tasks-list__date' dateTime={element.dueDate}>
-								{formatTaskDeadline(element.dueDate)}
-							</time>
+								{/* Дата и время */}
+								<time className='my-tasks-list__date' dateTime={element.dueDate}>
+									{formatTaskDeadline(element.dueDate)}
+								</time>
+							</div>
 						</div>
-					</div>
 
-					{/* Бэйдж сложности задачи */}
-					<Badge variant={element.difficulty} children={difficultyLabels[element.difficulty]} />
-				</li>
-			))}
-		</ul>
+						{/* Бэйдж сложности задачи */}
+						<Badge variant={element.difficulty} children={difficultyLabels[element.difficulty]} />
+					</li>
+				))}
+			</ul>
+
+			{/* Пагинация для моих задач */}
+			{totalPages > 1 && (
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					onPageChange={setCurrentPage}
+				/>
+			)}
+		</>
 	);
 };
 

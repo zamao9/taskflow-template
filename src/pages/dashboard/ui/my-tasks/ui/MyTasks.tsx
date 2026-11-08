@@ -8,6 +8,10 @@ import type { TasksStatusFilter } from '@/pages/dashboard/ui/my-tasks/model/type
 const MyTasks = () => {
 	const [activeStatus, setActiveStatus] = useState<TasksStatusFilter>('all');
 
+	const handleStatusChange = (status: TasksStatusFilter) => {
+		setActiveStatus(status);
+	};
+
 	return (
 		<div className='my-tasks'>
 			{/* Хэдер моих задач */}
@@ -19,7 +23,7 @@ const MyTasks = () => {
 				</div>
 
 				{/* Статус табы */}
-				<TasksStatusTabs activeStatus={activeStatus} onChange={setActiveStatus} />
+				<TasksStatusTabs activeStatus={activeStatus} onChange={handleStatusChange} />
 			</div>
 
 			{/* Разделительная линия */}
