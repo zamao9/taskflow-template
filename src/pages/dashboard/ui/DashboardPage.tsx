@@ -1,6 +1,7 @@
 import MyTasksProgress from '@/pages/dashboard/ui/my-tasks-progress/MyTasksProgress';
 import './dashboard-page.sass';
 import { MyTasks } from '@/pages/dashboard/ui/my-tasks';
+import { TeamActivity } from '@/pages/dashboard/ui/team-activity';
 
 const DashboardPage = () => {
 	return (
@@ -18,6 +19,9 @@ const DashboardPage = () => {
 
 				{/* Мои задачи */}
 				<MyTasks />
+
+				{/* Актовность команды */}
+				<TeamActivity />
 			</div>
 
 			{/* Правая часть главной */}
