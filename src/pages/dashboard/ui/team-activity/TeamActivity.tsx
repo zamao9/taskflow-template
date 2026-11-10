@@ -14,8 +14,13 @@ const TeamActivity = () => {
 
 	return (
 		<div className='team-activity'>
-			{/* Подзаголовок */}
-			<h2 className='title subtitle'>Активность</h2>
+			{/* Хэдер активности */}
+			<div className='team-activity__header'>
+				<h2 className='title subtitle'>Активность</h2>
+			</div>
+
+			{/* Разделительная линия */}
+			<div className='dividing-line'></div>
 
 			{mockTeamActivity.length > 0 ? (
 				// Список активности

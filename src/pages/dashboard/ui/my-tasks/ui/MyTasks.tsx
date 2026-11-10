@@ -1,4 +1,3 @@
-import { ShowMore } from '@/shared/ui/show-more';
 import TasksStatusTabs from '@/pages/dashboard/ui/my-tasks/ui/TasksStatusTabs';
 import { useState } from 'react';
 import MyTasksList from '@/pages/dashboard/ui/my-tasks/ui/MyTasksList';
@@ -17,10 +16,7 @@ const MyTasks = () => {
 			{/* Хэдер моих задач */}
 			<div className='my-tasks__header'>
 				{/* Титульник и ссылка */}
-				<div className='my-tasks__link-wrapper'>
-					<h2 className='title subtitle'>Мои задачи</h2>
-					<ShowMore to='/' />
-				</div>
+				<h2 className='title subtitle'>Мои задачи</h2>
 
 				{/* Статус табы */}
 				<TasksStatusTabs activeStatus={activeStatus} onChange={handleStatusChange} />

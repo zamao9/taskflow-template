@@ -4,9 +4,10 @@ import './my-tasks-list.sass';
 import { mockTasks } from '@/entities/tasks';
 import { formatTaskDeadline } from '@/pages/dashboard/ui/my-tasks/model/format-tasks-deadline';
 import type { TasksStatusFilter } from '@/pages/dashboard/ui/my-tasks/model/types';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { usePagination } from '@/shared/lib/hooks/usePagination';
 import { Pagination } from '@/shared/ui/pagination';
+import { EmptyState } from '@/shared/ui/empty-state';
 
 const positionLabels = {
 	frontend: 'Frontend',
@@ -60,54 +61,65 @@ const MyTasksList = ({ activeStatus }: MyTasksListProps) => {
 		setCurrentPage(1);
 	}, [activeStatus, setCurrentPage]);
 
-	const hasPagination = totalPages > 1;
-
 	return (
 		<>
-			<ul className='my-tasks-list'>
-				{/* Элементы списка задач */}
-				{paginatedTasks.map((element, index) => (
-					<li
-						className={`my-tasks-list__items ${element.status === 'completed' ? 'is-completed ' : ''}${hasPagination && index === paginatedTasks.length - 1 ? 'is-last ' : ''}`}
-						key={element.id}
-					>
-						{/* Иконки "На проверке"/"Выполнено" */}
-						{element.status === 'review' ? (
-							<ClockIcon className='my-tasks-list__clock-icon' />
-						) : element.status === 'completed' ? (
-							<TickIcon className='my-tasks-list__tick-icon is-completed' />
-						) : (
-							<button
-								type='button'
-								className='my-tasks-list__tick-button'
-								onClick={() => handleSubmitForReview(element.id)}
-								aria-label='Отправить задачу на проверку'
+			{sortedTasks.length > 0 ? (
+				<ul className='my-tasks-list'>
+					{/* Элементы списка задач */}
+					{paginatedTasks.map((element, index) => (
+						<Fragment key={element.id}>
+							<li
+								className={`my-tasks-list__items ${element.status === 'completed' ? 'is-completed ' : ''}`}
 							>
-								<TickIcon className='my-tasks-list__tick-icon' />
-							</button>
-						)}
+								{/* Иконки "На проверке"/"Выполнено" */}
+								{element.status === 'review' ? (
+									<ClockIcon className='my-tasks-list__clock-icon' />
+								) : element.status === 'completed' ? (
+									<TickIcon className='my-tasks-list__tick-icon is-completed' />
+								) : (
+									<button
+										type='button'
+										className='my-tasks-list__tick-button'
+										onClick={() => handleSubmitForReview(element.id)}
+										aria-label='Отправить задачу на проверку'
+									>
+										<TickIcon className='my-tasks-list__tick-icon' />
+									</button>
+								)}
 
-						{/* Контент задачи */}
-						<div className='my-tasks-list__content'>
-							{/* Описание задачи */}
-							<p className='my-tasks-list__description'>{element.description}</p>
-							{/* Футер контента */}
-							<div className='my-tasks-list__footer'>
-								{/* Бэйдж должности */}
-								<Badge variant={element.position} children={positionLabels[element.position]} />
+								{/* Контент задачи */}
+								<div className='my-tasks-list__content'>
+									{/* Описание задачи */}
+									<p className='my-tasks-list__description'>{element.description}</p>
+									{/* Футер контента */}
+									<div className='my-tasks-list__footer'>
+										{/* Бэйдж должности */}
+										<Badge variant={element.position} children={positionLabels[element.position]} />
 
-								{/* Дата и время */}
-								<time className='my-tasks-list__date' dateTime={element.dueDate}>
-									{formatTaskDeadline(element.dueDate)}
-								</time>
-							</div>
-						</div>
+										{/* Дата и время */}
+										<time className='my-tasks-list__date' dateTime={element.dueDate}>
+											{formatTaskDeadline(element.dueDate)}
+										</time>
+									</div>
+								</div>
 
-						{/* Бэйдж сложности задачи */}
-						<Badge variant={element.difficulty} children={difficultyLabels[element.difficulty]} />
-					</li>
-				))}
-			</ul>
+								{/* Бэйдж сложности задачи */}
+								<Badge
+									variant={element.difficulty}
+									children={difficultyLabels[element.difficulty]}
+								/>
+							</li>
+
+							{/* Разделительная линия */}
+							{(index !== paginatedTasks.length - 1 || totalPages > 1) && (
+								<div className='dividing-line'></div>
+							)}
+						</Fragment>
+					))}
+				</ul>
+			) : (
+				<EmptyState message='В данный момент нет записей о моих задачах.' />
+			)}
 
 			{/* Пагинация для моих задач */}
 			{totalPages > 1 && (

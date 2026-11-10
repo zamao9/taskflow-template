@@ -5,7 +5,11 @@ type EmptyStateProps = {
 };
 
 const EmptyState = ({ message }: EmptyStateProps) => {
-	return <p className='empty-state'>{message}</p>;
+	return (
+		<div className='empty-state'>
+			<p className='empty-state__message'>{message}</p>
+		</div>
+	);
 };
 
 export default EmptyState;
