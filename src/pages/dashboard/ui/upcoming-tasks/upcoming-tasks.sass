@@ -1,0 +1,43 @@
+@use '../../../../shared/styles/_variables' as vars
+
+.upcoming-tasks
+	display: flex
+	flex-direction: column
+	gap: 16px
+	padding-top: 12px
+	padding-right: 16px
+	padding-bottom: 12px
+	padding-left: 16px
+	background-color: vars.$c-bg-secondary
+	border: 1px solid vars.$c-border-default
+	border-radius: 10px
+
+	// Список ближайших задач
+	&__list
+		display: flex
+		flex-direction: column
+		gap: 16px
+
+	// Элемент списка ближайших задач
+	&__item
+		display: flex
+		flex-direction: column
+		gap: 8px
+
+	// Контент задачи
+	&__content
+		display: flex
+		align-items: center
+		gap: 8px
+
+	// Описание задачи
+	&__description
+		font-size: 14px
+		line-height: 140%
+		color: vars.$c-text-primary
+
+	// Время задачи
+	&__date
+		padding-left: 18px
+		font-size: 12px
+		line-height: 12px
