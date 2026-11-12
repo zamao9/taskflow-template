@@ -10,3 +10,10 @@ export type Task = {
 	position: TaskPosition;
 	difficulty: TaskDifficulty;
 };
+
+export type UpcomingTask = {
+	id: string;
+	description: string;
+	dueDate: string;
+	position: TaskPosition;
+};
