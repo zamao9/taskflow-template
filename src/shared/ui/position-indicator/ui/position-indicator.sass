@@ -1,0 +1,18 @@
+@use '../../../../shared/styles/_variables' as vars
+@use '../../../../shared/styles/mixins/_shadows' as shadow
+
+.position-indicator
+	flex-shrink: 0
+	border-radius: 100%
+
+	&--frontend
+		background-color: vars.$c-blue
+		@include shadow.shadow-blue
+
+	&--backend
+		background-color: vars.$c-green
+		@include shadow.shadow-green
+
+	&--devops
+		background-color: vars.$c-purple
+		@include shadow.shadow-purple
