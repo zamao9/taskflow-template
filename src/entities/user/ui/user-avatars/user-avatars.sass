@@ -1,0 +1,20 @@
+@use '../../../../shared/styles/_variables' as vars
+
+.user-avatars
+	display: flex
+	align-items: center
+	gap: 20px
+
+	// Список участников
+	&__list
+		display: flex
+		align-items: center
+
+	// Элемент списка участников
+	&__item
+		margin-right: -10px
+
+	// Счетчик не отображенных участников
+	&__counter
+		color: vars.$c-text-primary
+		line-height: 140%
