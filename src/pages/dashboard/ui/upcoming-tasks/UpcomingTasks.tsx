@@ -1,5 +1,6 @@
 import { PositionIndicator } from '@/shared/ui/position-indicator';
 import { formatUpcomingTaskDate, mockUpcomingTasks, sortUpcomingTasks } from '@/entities/tasks';
+import { mockParticipants, UserAvatars } from '@/entities/user';
 import './upcoming-tasks.sass';
 
 const UpcomingTasks = () => {
@@ -31,6 +32,17 @@ const UpcomingTasks = () => {
 					</li>
 				))}
 			</ul>
+
+			{/* Разделительная линия */}
+			<div className='dividing-line'></div>
+
+			{/* Подзаголовок участников проекта */}
+			<div className='upcoming-tasks__header'>
+				<h2 className='title subtitle'>Участники проекта</h2>
+			</div>
+
+			{/* Список участников и количество не отображенных*/}
+			<UserAvatars users={mockParticipants} maxVisible={3} />
 		</div>
 	);
 };
