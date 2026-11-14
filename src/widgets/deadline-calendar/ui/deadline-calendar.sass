@@ -1,0 +1,115 @@
+@use '../../../shared/styles/_variables' as vars
+@use '../../../shared/styles/mixins/_shadows' as shadow
+
+.deadline-calendar
+	display: flex
+	flex-direction: column
+	gap: 16px
+	padding-top: 12px
+	padding-right: 16px
+	padding-bottom: 12px
+	padding-left: 16px
+	background-color: vars.$c-bg-secondary
+	border: 1px solid vars.$c-border-default
+	border-radius: 10px
+
+	// Месяц и год алендаря
+	&__period
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: 8px
+
+	// Кнопка переключения месяца
+	&__button
+		display: flex
+		justify-content: center
+		align-items: center
+		width: 34px
+		height: 34px
+		background: vars.$c-bg-button
+		border: 1px solid vars.$c-border-active
+		border-radius: 6px
+		cursor: pointer
+		transition: all 0.2s ease
+		&:first-child
+			padding-right: 2px
+		&:last-child
+			padding-left: 2px
+		&:focus-visible
+			outline: none
+			border: 1px solid rgba(vars.$c-text-primary, 0.4)
+
+	// Название месяца и года
+	&__period-label
+		font-size: 16px
+		line-height: 16px
+		color: vars.$c-text-primary
+		font-weight: 500
+
+	// Тело календаря
+	&__body
+		display: flex
+		flex-direction: column
+		gap: 8px
+
+	// Список дней недели
+	&__weekdays-list
+		display: grid
+		grid-template-columns: repeat(7, 1fr)
+		gap: 8px
+
+	// Элементы списка
+	&__weekdays-item
+		display: flex
+		align-items: center
+		justify-content: center
+		width: 100%
+		height: 28px
+		background-color: vars.$c-bg-secondary
+		border-radius: 4px
+		& span
+			font-size: 12px
+			line-height: 12px
+			color: vars.$c-text-secondary
+
+	// Сетка календарных дней
+	&__days-list
+		display: grid
+		grid-template-columns: repeat(7, 1fr)
+		gap: 8px
+
+	// Элементы сетки
+	&__days-item
+		position: relative
+		display: flex
+		justify-content: center
+		align-items: center
+		width: 100%
+		height: 28px
+		background-color: vars.$c-bg-secondary
+		border: 1px solid vars.$c-border-default
+		border-radius: 4px
+		&--today
+			background-color: vars.$c-bg-active
+		&--outside
+			opacity: 0.2
+			border: none
+		& span
+			font-size: 12px
+			line-height: 12px
+			color: vars.$c-text-primary
+
+	// Обертка для индикаторов должности
+	&__indicators
+		position: absolute
+		bottom: 2px
+		left: 50%
+		transform: translateX(-50%)
+		display: flex
+		gap: 2px
+
+@media (any-hover: hover)
+	.deadline-calendar
+		&__button:hover
+			opacity: 0.5
