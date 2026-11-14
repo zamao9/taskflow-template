@@ -2,6 +2,7 @@ import MyTasksProgress from '@/pages/dashboard/ui/my-tasks-progress/MyTasksProgr
 import { MyTasks } from '@/pages/dashboard/ui/my-tasks';
 import { TeamActivity } from '@/pages/dashboard/ui/team-activity';
 import { UpcomingTasks } from '@/pages/dashboard/ui/upcoming-tasks';
+import { DeadlineCalendar } from '@/widgets/deadline-calendar';
 import './dashboard-page.sass';
 
 const DashboardPage = () => {
@@ -27,6 +28,9 @@ const DashboardPage = () => {
 
 			{/* Правая часть главной */}
 			<div className='dashboard-page__secondary'>
+				{/* Календарь активности */}
+				<DeadlineCalendar />
+
 				{/* Ближайшие задачи */}
 				<UpcomingTasks />
 			</div>
