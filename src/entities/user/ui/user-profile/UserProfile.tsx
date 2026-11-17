@@ -1,10 +1,10 @@
-import type { User } from '../model';
 import { Avatar } from '@/shared/ui/avatar';
 import { ArrowDownIcon } from '@/shared/ui/icons';
+import type { CurrentUser } from '@/entities/user/ui/user-profile/types';
 import './user-profile.sass';
 
 type UserProfileProps = {
-	user: User;
+	user: CurrentUser;
 };
 
 const UserProfile = ({ user }: UserProfileProps) => {
