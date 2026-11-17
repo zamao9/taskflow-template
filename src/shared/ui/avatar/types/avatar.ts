@@ -1,5 +1,5 @@
 export type AvatarProps = {
 	src?: string | undefined;
-	alt: string;
+	alt?: string | undefined;
 	size?: number;
 };

@@ -1,5 +1,5 @@
-import type { User } from '../../model';
 import { Avatar } from '@/shared/ui/avatar';
+import type { User } from '@/entities/user/model';
 import './user-avatars.sass';
 
 type UserAvatarsProps = {

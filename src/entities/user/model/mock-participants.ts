@@ -1,9 +1,8 @@
-import type { User } from './user-profile';
-
 import dmitriKuznetsov from '../../../shared/assets/avatars/dmitry-kuznetsov.jpg';
 import alexeiPetrov from '../../../shared/assets/avatars/alexei-petrov.jpg';
 import ekaterinaSokolova from '../../../shared/assets/avatars/ekaterina-sokolova.jpg';
 import mariaIvanova from '../../../shared/assets/avatars/maria-ivanova.jpg';
+import type { User } from '@/entities/user/model/types';
 
 export const mockParticipants: User[] = [
 	{

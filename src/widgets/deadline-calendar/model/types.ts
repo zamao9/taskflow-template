@@ -1,9 +1,9 @@
+import type { Position } from '@/entities/user/model';
+
 export type Weekday = {
 	id: string;
 	weekDay: string;
 };
-
-export type TaskPosition = 'frontend' | 'backend' | 'devops';
 
 export type CalendarDay = {
 	id: string;
@@ -11,7 +11,7 @@ export type CalendarDay = {
 	day: number;
 	isToday: boolean;
 	isCurrentMonth: boolean;
-	position?: TaskPosition[];
+	position?: Position[];
 };
 
-export type CalendarPositions = Record<string, TaskPosition[]>;
+export type CalendarPositions = Record<string, Position[]>;

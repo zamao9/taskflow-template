@@ -1,6 +1,6 @@
-export type PositionIndicatorVariant = 'frontend' | 'backend' | 'devops';
+import type { Position } from '@/entities/user/model';
 
 export type PositionIndicatorProps = {
-	position: PositionIndicatorVariant;
+	position: Position;
 	size?: number;
 };

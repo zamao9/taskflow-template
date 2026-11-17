@@ -1,8 +1,8 @@
-export type PositionBadgeVariant = 'frontend' | 'backend' | 'devops';
+import type { Position } from '@/entities/user/model';
 
 export type DifficultyBadgeVariant = 'low' | 'medium' | 'high';
 
 export type BadgeProps = {
-	variant: PositionBadgeVariant | DifficultyBadgeVariant;
+	variant: Position | DifficultyBadgeVariant;
 	children: string;
 };
