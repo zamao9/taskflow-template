@@ -1,26 +1,30 @@
 import { Avatar } from '@/shared/ui/avatar';
-import { ArrowDownIcon } from '@/shared/ui/icons';
 import type { CurrentUser } from '@/entities/user/ui/user-profile/types';
 import './user-profile.sass';
+import useMediaQuery from '@/shared/lib/hooks/use-media-query';
 
 type UserProfileProps = {
 	user: CurrentUser;
 };
 
 const UserProfile = ({ user }: UserProfileProps) => {
+	const isTablet = useMediaQuery('(min-width: 701px)');
+
 	return (
 		<div className='user-profile'>
 			{/* Аватарка */}
-			<Avatar src={user.avatar} alt='' size={50} />
+			<Avatar src={user.avatar} alt='' size={50} className='user-profile__avatar' />
 
 			{/* Имя и должность */}
-			<div className='user-profile__data'>
-				<span className='user-profile__name'>{user.name}</span>
-				<span>{user.role}</span>
-			</div>
+			{isTablet && (
+				<div className='user-profile__data'>
+					<span className='user-profile__name'>{user.name}</span>
+					<span className='user-profile__role'>{user.role}</span>
+				</div>
+			)}
 
 			{/* Иконка стрелочки */}
-			<ArrowDownIcon />
+			{/* {!isTablet && <ArrowDownIcon />} */}
 		</div>
 	);
 };

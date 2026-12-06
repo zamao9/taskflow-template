@@ -1,9 +1,9 @@
 import type { AvatarProps } from '../types';
 import './avatar.sass';
 
-const Avatar = ({ src, alt, size = 24 }: AvatarProps) => {
+const Avatar = ({ src, alt, size = 24, className }: AvatarProps) => {
 	return (
-		<div className='avatar' style={{ width: size, height: size }}>
+		<div className={`avatar ${className ?? ''}`} style={{ width: size, height: size }}>
 			{src && <img src={src} alt={alt} />}
 		</div>
 	);
