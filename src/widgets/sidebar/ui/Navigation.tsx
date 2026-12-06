@@ -1,10 +1,12 @@
 import { NavLink } from 'react-router';
 import { navigationGroups } from '../model/navigation';
+import useMediaQuery from '@/shared/lib/hooks/use-media-query';
 import './navigation.sass';
 
 const Navigation = () => {
 	const mainGroup = navigationGroups.main;
 	const bottomGroup = navigationGroups.bottom;
+	const isDesktop = useMediaQuery('(min-width: 992px)');
 
 	return (
 		<nav className='navigation' aria-label='Основная навигация'>
@@ -21,7 +23,7 @@ const Navigation = () => {
 								}
 							>
 								<Icon width={20} height={20} />
-								<span className='navigation__text'>{item.label}</span>
+								{isDesktop && <span className='navigation__text'>{item.label}</span>}
 							</NavLink>
 						</li>
 					);
@@ -43,7 +45,7 @@ const Navigation = () => {
 								}
 							>
 								<Icon width={20} height={20} />
-								<span className='navigation__text'>{item.label}</span>
+								{isDesktop && <span className='navigation__text'>{item.label}</span>}
 							</NavLink>
 						</li>
 					);

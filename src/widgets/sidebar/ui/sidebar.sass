@@ -1,10 +1,12 @@
 @use '../../../shared/styles/_variables' as vars
 
 .sidebar
-	grid-column: span 3
 	display: flex
 	flex-direction: column
 	justify-content: space-between
+	align-self: stretch
+	max-width: 346px
+	min-height: 100vh
 	background-color: vars.$c-bg-secondary
 	border-right: 1px solid vars.$c-border-default
 	border-left: 1px solid vars.$c-border-default
@@ -18,6 +20,7 @@
 		display: flex
 		flex-direction: column
 		gap: 32px
+		width: 100%
 
 	// Обертка для Лого и Названия
 	&__header

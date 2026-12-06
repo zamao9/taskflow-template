@@ -1,8 +1,11 @@
 import { PromoBanner } from '@/shared/ui/promo-banner';
 import Navigation from '@/widgets/sidebar/ui/Navigation';
+import useMediaQuery from '@/shared/lib/hooks/use-media-query';
 import './sidebar.sass';
 
 const Sidebar = () => {
+	const isDesktop = useMediaQuery('(min-width: 992px)');
+
 	return (
 		<aside className='sidebar'>
 			{/* Основное сайдбара */}
@@ -12,7 +15,7 @@ const Sidebar = () => {
 					{/* Иконка логотип */}
 					<div className='sidebar__icon-logo' aria-hidden='true'></div>
 					{/* Название */}
-					<span className='title'>TaskFlow</span>
+					{isDesktop && <span className='title'>TaskFlow</span>}
 				</div>
 
 				{/* Разделительная линия */}

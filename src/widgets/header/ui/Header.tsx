@@ -13,7 +13,7 @@ const Header = () => {
 				id='full-search'
 				value={searchValue}
 				onChange={setSearchValue}
-				placeholder='Поиск задач, проектов, людей...'
+				placeholder='Задачи, проекты, люди...'
 				ariaLabel='Поиск задач, проектов, людей...'
 			/>
 
