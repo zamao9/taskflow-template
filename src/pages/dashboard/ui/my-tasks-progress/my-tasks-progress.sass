@@ -33,3 +33,21 @@
 		display: flex
 		flex-direction: column
 		gap: 8px
+		width: 100%
+
+	// Описание
+	&__description
+		font-size: 14px
+
+@media (max-width: 700px)
+	.my-tasks-progress
+		grid-template-columns: repeat(2, 1fr)
+
+@media (max-width: 576px)
+	.my-tasks-progress
+		&__item
+			align-items: flex-end
+		&__title
+			text-align: right
+		&__description
+			text-align: right

@@ -2,20 +2,20 @@
 
 .dashboard-page
 	display: grid
-	grid-template-columns: repeat(9, 1fr)
+	grid-template-columns: repeat(12, 1fr)
 	gap: 15px
 	padding-right: 15px
 
 	// Главное описание страницы
 	&__offer
-		grid-column: 9 span
+		grid-column: 12 span
 		display: flex
 		flex-direction: column
 		gap: 8px
 
 	// Левая часть главной
 	&__primary
-		grid-column: 6 span
+		grid-column: 8 span
 		display: flex
 		flex-direction: column
 		gap: 15px
@@ -23,8 +23,28 @@
 
 	// Правая часть главной
 	&__secondary
-		grid-column: 3 span
-		display: flex
-		flex-direction: column
+		grid-column: 4 span
+		display: grid
 		gap: 15px
 		padding-bottom: 15px
+
+@media (max-width: 1200px)
+	.dashboard-page
+		&__primary
+			grid-column: 12 span
+
+		&__secondary
+			grid-column: 12 span
+			display: flex
+			gap: 15px
+
+@media (max-width: 768px)
+	.dashboard-page
+		&__secondary
+			flex-direction: column
+
+@media (max-width: 576px)
+	.dashboard-page
+		// Заголовок
+		&__title
+			font-size: 20px

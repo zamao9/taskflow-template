@@ -18,9 +18,9 @@ const MyTasksProgress = () => {
 						{/* Контент элемента */}
 						<div className='my-tasks-progress__content'>
 							{/* Количество заданий */}
-							<span className='title'>{element.counter}</span>
+							<span className='title my-tasks-progress__title'>{element.counter}</span>
 							{/* Описание */}
-							<span>{element.description}</span>
+							<span className='my-tasks-progress__description'>{element.description}</span>
 						</div>
 					</li>
 				);

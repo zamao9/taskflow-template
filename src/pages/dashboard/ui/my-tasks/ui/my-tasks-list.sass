@@ -22,6 +22,14 @@
 			.badge
 				opacity: 0.5
 
+	// Обертка
+	&__wrapper
+		display: flex
+		align-items: center
+		gap: 16px
+		flex-grow: 1
+		width: 100%
+
 	// Иконка "На проверке"
 	&__clock-icon
 		color: vars.$c-text-disabled
@@ -89,3 +97,9 @@
 	.my-tasks-list__tick-button:hover
 		.my-tasks-list__tick-icon
 			color: rgba(vars.$c-text-primary, 0.4)
+
+@media (max-width: 576px)
+	.my-tasks-list
+		&__items
+			flex-direction: column
+			align-items: flex-end

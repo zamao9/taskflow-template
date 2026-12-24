@@ -71,35 +71,40 @@ const MyTasksList = ({ activeStatus }: MyTasksListProps) => {
 							<li
 								className={`my-tasks-list__items ${element.status === 'completed' ? 'is-completed ' : ''}`}
 							>
-								{/* Иконки "На проверке"/"Выполнено" */}
-								{element.status === 'review' ? (
-									<ClockIcon className='my-tasks-list__clock-icon' />
-								) : element.status === 'completed' ? (
-									<TickIcon className='my-tasks-list__tick-icon is-completed' />
-								) : (
-									<button
-										type='button'
-										className='my-tasks-list__tick-button'
-										onClick={() => handleSubmitForReview(element.id)}
-										aria-label='Отправить задачу на проверку'
-									>
-										<TickIcon className='my-tasks-list__tick-icon' />
-									</button>
-								)}
+								<div className='my-tasks-list__wrapper'>
+									{/* Иконки "На проверке"/"Выполнено" */}
+									{element.status === 'review' ? (
+										<ClockIcon className='my-tasks-list__clock-icon' />
+									) : element.status === 'completed' ? (
+										<TickIcon className='my-tasks-list__tick-icon is-completed' />
+									) : (
+										<button
+											type='button'
+											className='my-tasks-list__tick-button'
+											onClick={() => handleSubmitForReview(element.id)}
+											aria-label='Отправить задачу на проверку'
+										>
+											<TickIcon className='my-tasks-list__tick-icon' />
+										</button>
+									)}
 
-								{/* Контент задачи */}
-								<div className='my-tasks-list__content'>
-									{/* Описание задачи */}
-									<p className='my-tasks-list__description'>{element.description}</p>
-									{/* Футер контента */}
-									<div className='my-tasks-list__footer'>
-										{/* Бэйдж должности */}
-										<Badge variant={element.position} children={positionLabels[element.position]} />
+									{/* Контент задачи */}
+									<div className='my-tasks-list__content'>
+										{/* Описание задачи */}
+										<p className='my-tasks-list__description'>{element.description}</p>
+										{/* Футер контента */}
+										<div className='my-tasks-list__footer'>
+											{/* Бэйдж должности */}
+											<Badge
+												variant={element.position}
+												children={positionLabels[element.position]}
+											/>
 
-										{/* Дата и время */}
-										<time className='my-tasks-list__date' dateTime={element.dueDate}>
-											{formatTaskDeadline(element.dueDate)}
-										</time>
+											{/* Дата и время */}
+											<time className='my-tasks-list__date' dateTime={element.dueDate}>
+												{formatTaskDeadline(element.dueDate)}
+											</time>
+										</div>
 									</div>
 								</div>
 
