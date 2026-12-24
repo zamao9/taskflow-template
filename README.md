@@ -88,3 +88,7 @@ npm run lint
 ## Preview
 
 ![TaskFlow Dashboard](screenshots/dashboard.png)
+
+## Live Demo
+
+[Открыть TaskFlow](https://taskflow-template.vercel.app/)
