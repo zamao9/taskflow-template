@@ -84,3 +84,7 @@ npm run lint
 ## Development Status
 
 Проект находится в разработке. Функциональность и интерфейс могут изменяться.
+
+## Preview
+
+![TaskFlow Dashboard](screenshots/dashboard.png)
