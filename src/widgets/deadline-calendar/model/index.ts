@@ -1,4 +1,4 @@
-export type { Weekday, CalendarDay, CalendarPositions, TaskPosition } from './types';
+export type { Weekday, CalendarDay, CalendarPositions } from './types';
 
 export { weekdays, calendarPositions } from './mock-calendar';
 export { getCalendarDays } from './calendar-utils';
