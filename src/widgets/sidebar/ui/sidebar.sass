@@ -1,6 +1,7 @@
 @use '../../../shared/styles/_variables' as vars
 
 .sidebar
+	position: relative
 	display: flex
 	flex-direction: column
 	justify-content: space-between
@@ -14,6 +15,13 @@
 	padding-right: 15px
 	padding-bottom: 15px
 	padding-left: 15px
+
+	// Кнопка меню
+	&__menu-button
+		position: absolute
+		top: 15px
+		right: -22px
+		transition: all 0.2s ease
 
 	// Обертка для Лого и Навигации
 	&__main
@@ -36,3 +44,18 @@
 		height: 32px
 		background-color: vars.$c-bg-promo
 		border-radius: 6px
+
+@media (max-width: 576px)
+	.sidebar
+		position: fixed
+		top: 0
+		bottom: 0
+		z-index: 100
+		margin-left: -55px
+		transition: all 0.2s ease
+		&.is-opened
+			margin-left: 0
+
+			.sidebar__menu-button
+				opacity: 0
+				pointer-events: none

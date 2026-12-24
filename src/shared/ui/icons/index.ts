@@ -11,6 +11,7 @@ export { default as DoubleArrowRightIcon } from './DoubleArrowRightIcon';
 export { default as FolderIcon } from './FolderIcon';
 export { default as HomeIcon } from './HomeIcon';
 export { default as LoadingIcon } from './LoadingIcon';
+export { default as MenuIcon } from './MenuIcon';
 export { default as NotificationIcon } from './NotificationIcon';
 export { default as SearchDocumentIcon } from './SearchDocumentIcon';
 export { default as SearchIcon } from './SearchIcon';
