@@ -10,7 +10,7 @@ const DashboardPage = () => {
 		<div className='dashboard-page'>
 			{/* Главное описание страницы */}
 			<div className='dashboard-page__offer'>
-				<h1 className='title dashboard-page__title'>Привет, Алексей</h1>
+				<h1 className='title dashboard-page__title'>Привет, пользователь</h1>
 				<p>Сегодня отличный день, чтобы сделать что-то крутое!</p>
 			</div>
 
