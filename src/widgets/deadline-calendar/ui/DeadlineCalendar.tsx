@@ -1,8 +1,8 @@
 import { PositionIndicator } from '@/shared/ui/position-indicator';
-import './deadline-calendar.sass';
 import { ArrowLeftIcon, ArrowRightIcon } from '@/shared/ui/icons';
 import { useState } from 'react';
 import { calendarPositions, getCalendarDays, weekdays } from '@/widgets/deadline-calendar/model';
+import './deadline-calendar.sass';
 
 const DeadlineCalendar = () => {
 	const [currentDate, setCurrentDate] = useState(() => new Date());
