@@ -1,6 +1,7 @@
 @use '../../../../shared/styles/_variables' as vars
 
 .user-profile
+	flex-shrink: 0
 	display: flex
 	align-items: center
 	gap: 16px
@@ -20,7 +21,7 @@
 	&__role
 		font-size: 14px
 
-@media (max-width: 991px)
+@media (max-width: 700px)
 	.user-profile
 		&__avatar
 			width: 40px !important

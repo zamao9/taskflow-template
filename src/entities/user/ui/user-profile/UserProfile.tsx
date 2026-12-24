@@ -1,7 +1,7 @@
 import { Avatar } from '@/shared/ui/avatar';
 import type { CurrentUser } from '@/entities/user/ui/user-profile/types';
-import './user-profile.sass';
 import useMediaQuery from '@/shared/lib/hooks/use-media-query';
+import './user-profile.sass';
 
 type UserProfileProps = {
 	user: CurrentUser;
